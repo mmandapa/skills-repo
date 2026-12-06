@@ -1,6 +1,6 @@
 ---
 name: environment-generation
-description: Use when a task contract must become a deterministic or controlled world with state, observations, actions, transitions, fixtures, and reproducible episode boundaries.
+description: Use when an agreed task needs a seeded simulator, executable workspace, transition rules, or reproducible resets.
 ---
 
 # Environment generation
@@ -10,6 +10,16 @@ description: Use when a task contract must become a deterministic or controlled 
 Define the executable world behind a task. Make the state transition model,
 information boundary, budgets, and episode lifecycle explicit enough that an
 engineer can implement and test a first slice.
+
+## Resolve the execution semantics
+
+Read the task contract and any existing simulator. Ask one question when an
+unresolved rule changes what the agent can know or legally do, such as whether
+a tick-10 closure is visible before tick-10 actions. If the user delegated that
+choice, declare the event order and include a boundary example. Choose local
+tools and seeds as reversible defaults. For a plan, give the exact reset and
+step interface plus a feasible action trace. For an implementation, build and
+exercise the smallest slice before expanding fixtures.
 
 ## Required workflow
 

@@ -1,6 +1,6 @@
 ---
 name: scaling-eval-runs
-description: Use when a validated evaluation must run across many cases, models, or repeats with bounded cost, reliable orchestration, and complete attempt accounting.
+description: Use when a qualified evaluation needs a batch size, deadline, throughput estimate, retry policy, or reconciled attempt accounting.
 ---
 
 # Evaluation at scale
@@ -13,6 +13,16 @@ does not change task meaning or rescue an unqualified grader.
 Use `eval-framework-design` for the single-attempt execution contract.
 Apply Superpowers `brainstorming` during material requirements discovery and
 `writing-plans` for the build handoff once measurements justify changes.
+
+## Size the batch before choosing infrastructure
+
+Use logical trials divided by the deadline for required throughput. Adjust for
+retry executions and estimate occupied slots from mean slot-hold time. Compare
+that demand with worker, sandbox, provider request and token, and storage
+limits. With missing quotas, give a provisional capacity requirement and the
+threshold each unknown must clear. Ask for the binding measurement only when
+it changes the decision. Gate an actual launch on verified quotas and cost
+caps. Use a fixed-workload canary when the bottleneck is uncertain.
 
 ## Required workflow
 

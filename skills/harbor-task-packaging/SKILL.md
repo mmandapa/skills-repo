@@ -1,6 +1,6 @@
 ---
 name: harbor-task-packaging
-description: Use when a task contract, environment, verifier, and controls must be packaged as a reproducible Harbor task with public/private boundaries and runnable qualification checks.
+description: Use when a task must run as a Harbor package, preserve a private verifier or oracle, or pass package qualification.
 ---
 
 # Harbor task packaging
@@ -10,6 +10,16 @@ description: Use when a task contract, environment, verifier, and controls must 
 Turn a task and its evaluator into a runnable, inspectable package. This skill
 owns packaging and qualification; it does not invent the world or decide what
 the suite-level score means.
+
+## Choose the packaging target
+
+Inspect project locks, passing examples, and the intended runtime. For a design
+with no Harbor version, give the folder layout and artifact contracts, mark
+version-specific commands provisional, and identify what to verify before the
+build. For a runnable package, resolve and pin the exact Harbor version and
+provider. Ask only if a deployment constraint makes the supported choices
+meaningfully different. For no-egress targets, account for pre-staged images,
+dependencies, and private fixtures in the qualification plan.
 
 ## Required workflow
 

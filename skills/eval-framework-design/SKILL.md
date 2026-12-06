@@ -1,6 +1,6 @@
 ---
 name: eval-framework-design
-description: Use when a benchmark needs a runtime architecture that connects task state, policy execution, clocks, artifacts, grading, and reproducible results.
+description: Use when an evaluation harness needs attempt lifecycle, semantic clocks, provider retries, or durable and reproducible result commits.
 ---
 
 # Evaluation framework design
@@ -17,6 +17,17 @@ Use Superpowers `brainstorming` for requirements discovery when the purpose
 or constraints are unsettled. Use `writing-plans` at the build handoff to
 capture the smallest validated architecture as file-level changes, test
 commands, expected results, and dependency-ordered increments.
+
+## Choose the attempt contract before the infrastructure
+
+Trace one case from provision to committed result. When the task has semantic
+time, separate it from provider wall time and state which events advance each
+clock. Ask only if the intended clock or timeout rule changes scoring and the
+task does not settle it. On an execution retry, retain the failed execution ID
+and start a clean execution under the logical attempt. On a grading retry,
+reuse the immutable sealed inputs. Define which actor can commit a result,
+including the crash points before sealing and after commit. Start with a
+single host when the case contract permits it.
 
 ## Required workflow
 

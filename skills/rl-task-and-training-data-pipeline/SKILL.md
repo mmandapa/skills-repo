@@ -1,11 +1,28 @@
 ---
 name: rl-task-and-training-data-pipeline
-description: Use when designing, implementing, or scaling a pipeline that generates reproducible RL tasks from ordinary repository regressions or seeded library and simulator scenarios, qualifies them in CI, runs agent evaluations, and exports verified rollouts for training.
+description: Use when an RL task factory needs repo-sourced regressions, seeded library or simulator tasks, release qualification, or training trajectories.
 ---
 
 # RL task and training-data pipeline
 
 Use the [architecture diagram](https://github.com/mmandapa/skills-repo/blob/main/docs/architecture/RL_Task_Pipeline_General_Architecture.png) for the full flow. Reuse the project's existing runtimes, queues, and storage when they meet the contracts below. Treat the named technologies as defaults. Begin with one adapter, local Docker and Harbor, and a bounded Python worker pool. Add infrastructure when measured queue wait, retries, or storage pressure justify it.
+
+## Choose the first deliverable
+
+Use the supplied source type. A seeded local library can start with its fixtures
+and a local candidate revision. Keep source discovery for repository-regression
+inputs and hosted review for deployments that need it.
+
+- **Task factory or evaluation only.** Deliver one frozen candidate, verifier
+  controls, and a reproducible run. Qualify against the local revision when
+  hosted CI is outside scope.
+- **Demonstration collection.** Preserve verified teacher trajectories and
+  provenance. Export them when requested. A trainer decision can wait until
+  the user asks to train.
+- **Model training.** Ask about supervised fine-tuning versus online policy
+  optimization when the requested deliverable requires choosing a trainer now.
+  When the user asks to start with the task pipeline, record the training choice
+  as deferred and complete the shared task, reward, and artifact work first.
 
 ## Define the batch and choose the source
 
@@ -28,10 +45,10 @@ For detailed mechanics, use `benchmark-design` for suite coverage, `task-design`
 
 ## Qualify the exact revision
 
-1. **Deterministic gates.** Use GitHub Actions, Harbor, and the domain test runner. Require successful preflight, a passing oracle or reference, a failing no-op, and failing plausible wrong controls. Check that alternative valid solutions can pass. Attach all evidence to the candidate version and exact PR SHA.
+1. **Deterministic gates.** Use Harbor and the domain test runner locally, or run the same checks through GitHub Actions for hosted review. Require successful preflight, a passing oracle or reference, a failing no-op, and failing plausible wrong controls. Check that alternative valid solutions can pass. Attach evidence to the candidate version and exact local or PR revision.
 2. **Independent review.** After deterministic checks pass, run an independent model against a versioned rubric for clarity, realism, grading alignment, answer leakage, and shortcut resistance. Require each finding to contain the criterion, severity, evidence, and proposed correction. Record accept, revise, or escalate. The verifier supplies rewards. The reviewer supplies quality findings.
 3. **Pilot evaluation.** Sample new or risky cases. Start with one inexpensive baseline and one stronger model, with one or two attempts per model on selected cases. Review traces and check whether failures come from the agent, grader, or infrastructure. Use `benchmark-calibration` when results hit a ceiling or fail to distinguish the intended capability.
-4. **Release.** Give concrete findings to the author, rerun affected checks on a new revision, and reject superseded evidence. Cap revisions and escalate unresolved ambiguity. Merge after the current revision passes required checks and review. Publish immutable manifests, split assignments, and environment and verifier digests.
+4. **Release.** Give concrete findings to the author, rerun affected checks on a new revision, and reject superseded evidence. Cap revisions and escalate unresolved ambiguity. For hosted review, merge after the current revision passes required checks and review. Publish immutable manifests, split assignments, and environment and verifier digests.
 
 ## Run and reconcile rollouts
 

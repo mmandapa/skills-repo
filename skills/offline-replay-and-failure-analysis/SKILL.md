@@ -1,6 +1,6 @@
 ---
 name: offline-replay-and-failure-analysis
-description: Use when saved evaluation artifacts must be rescored, replayed, rerun, or analyzed to distinguish reproducibility from new evidence about agent capability.
+description: Use when saved evaluation artifacts need rescoring, action replay, policy rerun, fresh execution, or failure attribution.
 ---
 
 # Offline replay and failure analysis
@@ -9,6 +9,16 @@ description: Use when saved evaluation artifacts must be rescored, replayed, rer
 
 Separate reproducible computation from a new agent attempt. Explain exactly
 what an offline result establishes and what uncertainty remains.
+
+## Match the claim to the evidence
+
+Choose the smallest mode in the table that answers the question. Check its
+required input identities before running it. If a higher mode is blocked,
+report the lower-mode result and name the exact missing input. Ask for that
+input only if the user needs the stronger claim and it cannot be recovered
+from manifests or logs. For release notes, write the verified statement first.
+For example, say that offline rescoring matched and that execution reproduction
+is pending the original image digest.
 
 ## Replay modes
 

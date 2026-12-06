@@ -1,6 +1,6 @@
 ---
 name: trace-scanners
-description: Use when saved traces, event histories, or artifacts must be scanned for failure modes, shortcuts, timing effects, and verifier or environment defects.
+description: Use when saved agent traces need detectors for suspected shortcuts, timing failures, invalid actions, or evaluator defects.
 ---
 
 # Trace scanners
@@ -10,6 +10,17 @@ description: Use when saved traces, event histories, or artifacts must be scanne
 Convert execution traces into structured, reviewable evidence about why cases
 passed or failed. Scanners diagnose; they do not silently rewrite scores or
 replace a controlled pilot.
+
+## Decide what a finding can control
+
+Identify whether the detector is for investigation, a CI warning, or a blocking
+gate. Unlabeled or proxy-only findings are report-only. A command string can
+show a match without establishing that the command executed successfully. A
+blocking gate needs trusted evidence tied to an explicit rule, labeled pass,
+violation, near-miss, and incomplete controls, plus an accepted false-positive
+policy. Ask about the intended rule or gate only when it is unresolved and
+changes the detector or its consequences. Otherwise implement the smallest
+report-only detector and mark missing evidence as unknown.
 
 ## Required workflow
 

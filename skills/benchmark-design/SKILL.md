@@ -1,6 +1,6 @@
 ---
 name: benchmark-design
-description: Use when a capability brief must become a defensible benchmark suite with a coherent world, complementary task families, controls, and an interpretable score.
+description: Use when a benchmark brief leaves the capability claim, suite composition, or interpretation of the score undecided.
 ---
 
 # Benchmark design
@@ -15,25 +15,27 @@ Use this skill for benchmark briefs and suite decisions. Use `task-design` for
 one independently runnable task, `scoring-and-verifier-design` for evaluator
 rules, and `benchmark-calibration` for pilot results.
 
-## Discover the measurement goal
+## Decide what the score should measure
 
-Read the brief, relevant repo instructions, task contracts, earlier results,
-traces, and notes before interviewing. Identify what those sources already
-settle about the failure, desired behavior, target setup, and intended use of
-the score. If an unresolved answer changes the claim or protocol, ask **one**
-question and wait before locking the design. For “measure complex reasoning,”
-start with “What’s one recent agent decision you would have wanted it to make
-differently?” If the failure is known and the use is unclear, ask what
-decision the score needs to inform.
+Read the brief, relevant repository material, and existing results. Identify the
+real failure, observable behavior, target setup, and decision the score will inform.
 
-If the user has no concrete example, offer two or three concrete
-interpretations with example decisions and what each would measure. An
-investigation benchmark could test checking a promising but confounded
-result. A planning benchmark could test preserving options until an update.
-Recommend one and explain why. The user supplies intent and priorities.
-Generate settings, mechanics, suite composition, and grading yourself unless
-the user explicitly wants a mock design interview. After clarification,
-state consequential assumptions and proceed on reversible choices.
+- If those inputs settle the claim, start the design. An existing suite fixes
+  the world when the user asks to keep it. Compare evidence or protocol designs
+  within that world.
+- If different plausible claims would change what earns credit, ask one
+  question naming that choice. For an existing incident suite, ask whether the
+  score should prioritize diagnosing and repairing the incident or judging
+  whether its evidence is trustworthy. For a broad brief, ask for one recent
+  agent decision the user wanted made differently.
+- If the user is unsure, offer two or three interpretations with example
+  decisions and recommend one. If they ask you to proceed without questions,
+  choose a provisional claim, say how the alternative would change grading,
+  and develop the shared protocol. Mark case mappings pending when the cases
+  are unavailable.
+
+Generate mechanics, fixture ideas, score controls, and implementation defaults
+yourself. An agreed claim and intended score use are enough to begin.
 
 ## Required workflow
 
@@ -46,7 +48,8 @@ state consequential assumptions and proceed on reversible choices.
    For an experimental or autoresearch brief, list competing explanations for
    a promising result (noise, leakage, confounding, regression, or genuine
    improvement) and the finite-budget experiment that would distinguish them.
-3. Invent at least three materially different candidate worlds. For each,
+3. If the world is open, invent at least three materially different candidate
+   worlds. If it is fixed, compare plausible task-family or protocol designs. For each,
    describe the real workflow, expert decisions, consequential constraints,
    observable evidence, plausible shortcuts, verifier quality, implementation
    cost, and difficulty-tuning levers.
@@ -162,8 +165,9 @@ brief is general.
 Return a benchmark brief containing:
 
 - capability claim and non-claims
-- three candidate worlds and comparison table
-- selected-world rationale
+- three candidate worlds and a comparison table when the world is open, or a
+  comparison of relevant task-family or protocol designs within a fixed world
+- rationale for the selected world or fixed-world design
 - claim-to-case and task-family map
 - controls, splits, weights, repeats, budgets, and protocol
 - score interpretation and known limitations

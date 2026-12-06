@@ -1,6 +1,6 @@
 ---
 name: evaluation-isolation-and-guardrails
-description: Use when an agent, submitted policy, simulator, verifier, or replay must have different network, filesystem, process, or resource boundaries that need executable verification.
+description: Use when an evaluation needs trust boundaries for agent, policy, simulator, verifier, or replay processes and proof they hold at runtime.
 ---
 
 # Evaluation isolation and guardrails
@@ -10,6 +10,16 @@ description: Use when an agent, submitted policy, simulator, verifier, or replay
 Define and verify who can read, write, reach, and spend resources during an
 evaluation. Treat isolation as an observed runtime property, not a sentence in
 the task documentation.
+
+## Choose the depth of verification
+
+For a design, map roles, routes, mounts, and trusted score ownership and list
+the probes needed on the target runtime. For a qualification claim, inspect
+the actual launch configuration and probe each role in its own context. Ask
+for the smallest missing input that prevents that check, such as the resolved
+launch command or a permitted inference test endpoint. Continue with the
+boundary matrix and any independent checks while waiting. A probe plan alone
+supports a design, and measured outcomes support the qualification verdict.
 
 ## Required workflow
 

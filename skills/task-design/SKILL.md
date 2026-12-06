@@ -1,6 +1,6 @@
 ---
 name: task-design
-description: Use when a benchmark claim or capability requirement must become one realistic, independently runnable task with a concrete episode, interface, and implementation contract.
+description: Use when one benchmark case needs a realistic agent decision, observable success, and a runnable task contract.
 ---
 
 # Task design
@@ -15,21 +15,24 @@ Use `benchmark-design` when choosing among worlds or composing a suite. Use
 `environment-generation` for simulator construction and
 `scoring-and-verifier-design` for grading rules.
 
-## Required workflow
+## Commit to one task
 
-If a standalone brief leaves the real failure, intended score use, or target
-operating conditions unclear, review the supplied repo and results first.
-Ask one question that would change the task before choosing mechanics. If
-the user is unsure, offer two or three concrete interpretations and recommend
-one. Generate the settings and designs yourself. Once the measurement goal is
-clear, state consequential assumptions and continue with reversible defaults.
-An agreed benchmark claim is enough to start without repeating discovery.
+Read the existing brief and suite claim. Ask one question only if missing
+information changes the expert decision, the agent's permitted observations or
+actions, or what earns a pass. For example, ask whether a reviewer can inspect
+the source artifact when that access determines the available investigation.
+If the workflow and decision are settled, choose a reversible fixture, language,
+and budget, state consequential assumptions, and write one worked episode.
+When a user is unsure about the intended decision, give concrete options and
+recommend one. When they request a design, provide the contract and test plan.
+
+## Required workflow
 
 1. Identify the expert workflow that contributes the task's mechanics. Name the
    decision an expert makes and why a shortcut should fail.
-2. If the brief is underspecified, propose at least three materially different
-   task worlds, compare realism, claim fit, evidence, shortcuts, cost, and
-   tunability, and select one with a stated reason.
+2. If the workflow is open, compare candidate episodes on realism, claim fit,
+   evidence, shortcuts, cost, and tunability. For a fixed workflow, pick one
+   episode and add only the variants or controls needed to test it.
 3. Define the contract:
    - objective and deliverable
    - initial state and fixture seed

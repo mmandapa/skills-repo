@@ -1,6 +1,6 @@
 ---
 name: scoring-and-verifier-design
-description: Use when task requirements must become evaluator-owned evidence, scoring rules, diagnostics, and controls that accept valid alternatives and reject constraint-violating shortcuts.
+description: Use when an evaluation needs trusted pass or fail evidence, grading rules, or controls for valid alternatives and shortcuts.
 ---
 
 # Scoring and verifier design
@@ -10,6 +10,17 @@ description: Use when task requirements must become evaluator-owned evidence, sc
 Own the evidence and grading contract. A verifier should test the claim using
 trusted state and history, not reward a particular implementation or a hidden
 requirement.
+
+## Decide what the available evidence can prove
+
+Map each hard requirement to the smallest trusted observation that can prove
+it. Use final state for docking position and event or motion history for
+collision-free travel. A pose trace is sufficient for clearance only if its
+timing, geometry, and motion between samples establish the full path. When the
+current evidence cannot decide a hard requirement, propose instrumentation
+and a same-endpoint counterexample. Ask only if a product choice remains, such
+as whether brief contact is permitted. If required evidence is absent at
+runtime, report it as unscorable with a reason instead of assigning policy credit.
 
 ## Required workflow
 

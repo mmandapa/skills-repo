@@ -1,6 +1,6 @@
 ---
 name: benchmark-calibration
-description: Use when a benchmark needs frontier difficulty, a model hits the score ceiling, or pilots must determine whether tasks are too easy, too hard, or measuring the wrong thing.
+description: Use when pilot scores suggest saturation, excessive difficulty, shortcuts, or a possible mismatch between the benchmark and its claim.
 ---
 
 # Benchmark calibration
@@ -10,6 +10,16 @@ description: Use when a benchmark needs frontier difficulty, a model hits the sc
 Use execution evidence to tune difficulty and validity without turning every
 failure into a task change. Calibration distinguishes planning failure, grader
 defect, resource limit, environment defect, and another observed cause.
+
+## Pick the next test from the evidence
+
+Start with the frozen protocol, controls, strongest available trajectories,
+and per-case diagnostics. If only scores are available, record the ceiling or
+floor and list what it could mean. Request the smallest decisive artifact set,
+such as one successful trace, its verifier output, and the exact task version.
+While those are missing, propose a paired pilot and keep difficulty and cause
+provisional. Fix a demonstrated verifier defect or shortcut before adding
+difficulty. Preserve the original version and isolate one lever per comparison.
 
 ## Required workflow
 
