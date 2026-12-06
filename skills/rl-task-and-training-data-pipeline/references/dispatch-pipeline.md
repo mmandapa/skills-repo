@@ -18,6 +18,27 @@ resources. A candidate that clears local checks can open its draft and queue
 its pilots while another candidate uses the last eval slot. Its pilots wait
 for capacity.
 
+## Dispatch variant quotas
+
+Example pilot batch of twenty accepted tasks. Replace the counts with the
+requested mix when one is supplied.
+
+| Primary capability | Easy | Medium | Hard | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Multi-cart coordination | 2 | 3 | 3 | 8 |
+| Replanning after a calendar reveal | 2 | 3 | 2 | 7 |
+| Deadline-aware prioritization | 2 | 2 | 1 | 5 |
+| **Total** | **6** | **8** | **6** | **20** |
+
+Within a row, vary a decision the agent has to make. For example, vary
+route contention from one obvious shared lane, to conflicting bay reservations,
+to a shared route and bay whose conflicts require a coordinated schedule.
+Hold unrelated calendar and deadline settings stable for matched comparisons.
+Treat tier labels as hypotheses until pilots provide evidence. If a medium
+coordination variant behaves like easy, count it in an available easy slot
+after review and generate a replacement for medium. Keep related variants in
+the same dataset split.
+
 ## Job identity and merge
 
 At enqueue, capture the exact PR head SHA or immutable local revision.
@@ -64,6 +85,8 @@ Ask one question at a time and wait for the candidate to answer. Keep these
 prompts available as follow-ups while the candidate narrates the implementation.
 
 - What makes twenty generated candidates count as twenty accepted tasks?
+- The total is twenty, but the hard coordination cell is one short. What happens?
+- Two variants differ only by seed. What budget should those runs count toward?
 - What goes into the authoring prompt, and what does the local command return?
 - Why open the draft before full model evals? Which checks must pass first?
 - Candidate A holds the last eval slot. Candidate B just passed local checks.

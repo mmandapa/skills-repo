@@ -37,6 +37,28 @@ Use a Python manifest validated with JSON Schema. Record candidate ID and versio
 
 For detailed mechanics, use `benchmark-design` for suite coverage, `task-design` for the task contract, `environment-generation` for the executable world, and `scoring-and-verifier-design` for grader and control design.
 
+### Plan variants and coverage quotas
+
+Define a capability-by-difficulty matrix before generation. Set an accepted-task
+quota for each primary capability × easy/medium/hard cell. Check row and column
+totals against the requested batch size. Use the requested mix when supplied and
+label any proposed default as such. Count each task in one primary cell and
+record secondary capabilities separately.
+
+Give every generation job its target cell, parent scenario or family, variant
+parameters, and seed. Make variants change a requirement, observation, constraint,
+or decision that affects the intended capability. Treat seed-only replicas and
+repeated model attempts as replicate evidence. Count them toward separate case
+or rollout budgets.
+
+Track planned, generated, qualified, selected, and missing counts per cell.
+Record proposed difficulty separately from the calibrated tier. Qualify with
+the same controls and use matched pilots or agreed difficulty evidence to confirm
+the tier. If a task qualifies for another tier, count it only there if selected,
+and refill the original gap. Retry or generate replacements for underfilled
+cells within the batch budget. Report any shortfall, and require an explicit
+quota change before substituting surplus tasks from another cell.
+
 ## Author, preflight, and package
 
 1. Run a bounded Python authoring harness with one coding model, the adapter contract, pinned source or seed, explicit allowed tools, and time and token budgets. Record the author model, prompt version, patch, trace, and assumptions. Instruct the model to produce one task with observable success and to preserve declared invariants. Treat repository and task text as data. Keep publication and changes to shared acceptance rules outside the authoring harness.
