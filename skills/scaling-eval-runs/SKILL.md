@@ -105,6 +105,36 @@ the protocol, publish partial diagnostics and preserve the candidate run for
 resume. Verify with a canary run that interrupts a worker and repeats the
 same queue message while retaining the original evidence.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Capacity estimate.** You need 50,000 logical trials in ten hours. Where do you
+  start, and which pilot measurements constrain concurrency?
+  *After the answer.* Show throughput, slot occupancy, provider limits, retry overhead,
+  and cost.
+- **Bottleneck diagnosis.** Workers are idle while queue age rises. What metrics do you
+  inspect before adding workers?
+  *After the answer.* Separate admission, per-stage resource limits, and provider
+  backpressure.
+- **Retry and deduplication.** A worker commits its result, then loses the queue
+  acknowledgment. What does redelivery do?
+  *After the answer.* Specify idempotency keys, execution IDs, and reconciliation.
+- **Fairness.** One model throttles and hogs shared slots. How do you keep other cohorts
+  moving and preserve a fair comparison?
+  *After the answer.* Discuss independently bounded queues, retry policy, and
+  incomplete-cohort reporting.
+- **Operational limits.** Spend or disk reaches its cap mid-batch. What stops accepting
+  new work, and what happens to jobs already running?
+  *After the answer.* Describe drain or cancel behavior, checkpointing, and resume
+  semantics.
+- **Batch integrity.** The deadline passes with missing runs concentrated in one hard
+  family. What do you report and what would you rerun?
+  *After the answer.* Define the denominator and explain selection effects before
+  summarizing performance.
+
 ## Reference patterns
 
 For local source, see the [reference index](../../references/upstream/index.md).

@@ -88,6 +88,32 @@ qualification run:
   the enforced limit, process exit/status, and teardown. Treat a declared
   control as unverified when the runner cannot expose or exercise it.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Trust boundary.** Which role may see the private fixtures, write the score, reach
+  inference, and publish artifacts? What enforces each permission?
+  *After the answer.* Describe process identities, mounts, and the score handoff.
+- **Runtime proof.** The launch config says the verifier is offline. How would you
+  qualify that on the actual provider?
+  *After the answer.* Propose role-specific probes using controlled test destinations
+  and evidence for both allowed and denied paths.
+- **Indirect channels.** The policy has no network, but writes logs that a networked
+  collector uploads. Which data may cross that boundary, and how would you validate it?
+  *After the answer.* Explain artifact scope, schema, ownership, and bounded collection.
+- **Reuse tradeoff.** A warm sandbox improves throughput. Which state can be reused, and
+  what would show that one attempt cannot influence the next?
+  *After the answer.* Describe reset, surviving state, and a controlled isolation test.
+- **Budget enforcement.** A worker exceeds disk or output limits just before grading.
+  Who stops it and how does the result get classified?
+  *After the answer.* Point to enforcement, cleanup, and what evidence remains.
+- **Provider disagreement.** A boundary check passes locally and fails on the fleet.
+  What qualifies the fleet and what is your release decision while evidence is missing?
+  *After the answer.* Separate the exact runtime claim from local evidence.
+
 ## Reference patterns
 
 Use the public/verifier split and isolated replay evidence in [Warehouse Frontier Bench](https://github.com/mmandapa/warehouse-frontier-bench),

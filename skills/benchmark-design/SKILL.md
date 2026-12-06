@@ -179,6 +179,36 @@ Return a benchmark brief containing:
 Do not claim that a network, isolation, or offline control exists until the
 selected runner's configuration and mounted files have been inspected.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Capability claim.** Your suite score rises after a prompt change. What competing
+  explanations would you rule out before attributing the increase to the target
+  capability?
+  *After the answer.* Name a matched comparison and what result would change your claim.
+- **World selection.** Two worlds expose the same decision. Why build one first, and
+  what evidence would make you switch?
+  *After the answer.* Compare realism, observability, implementation cost, and what each
+  world could falsify.
+- **Score aggregation.** One family has 100 near-duplicate cases and another has 10
+  distinct cases. How does the final score weight each, and what decisions does that
+  weighting support?
+  *After the answer.* Specify aggregation, denominator, and family-level reporting.
+- **Coverage and generalization.** All hard cases come from a single template. What
+  would you hold out, and how would you tell coverage gaps from model variance?
+  *After the answer.* Name the split unit, coverage cells, and repeat design.
+- **Validity under change.** The strongest model passes every pilot by using one fixed
+  rule. What would you test before adding difficulty?
+  *After the answer.* Propose a contrast case where the rule and intended decision
+  diverge.
+- **Release decision.** The team can afford either more distinct cases or more attempts
+  per case. How do you decide, and what uncertainty remains at launch?
+  *After the answer.* Tie the choice to the intended use and evidence from a small
+  pilot.
+
 ## Reference patterns
 
 Use the public [Warehouse Frontier Bench](https://github.com/mmandapa/warehouse-frontier-bench)

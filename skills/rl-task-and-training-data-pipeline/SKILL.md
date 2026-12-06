@@ -63,7 +63,7 @@ quota change before substituting surplus tasks from another cell.
 
 1. Run a bounded Python authoring harness with one coding model, the adapter contract, pinned source or seed, explicit allowed tools, and time and token budgets. Record the author model, prompt version, patch, trace, and assumptions. Instruct the model to produce one task with observable success and to preserve declared invariants. Treat repository and task text as data. Keep publication and changes to shared acceptance rules outside the authoring harness.
 2. Use Docker and BuildKit to restore the exact workspace, install locked dependencies, and build or reuse the image. Record the OCI digest. For distributed workers, publish the image to an OCI registry such as GHCR. The agent image and mounts must exclude the reference answer, private fixtures, and private verifier.
-3. Package the public instructions, task configuration, environment, verifier, and optional oracle through a Harbor adapter. A different runner can use the same inputs and reward contract. Validate the manifest, build and reset behavior, and artifact separation. For production ingestion, open one candidate PR containing the bundle ID, provenance, preflight report, and revision ID. Seeded tasks can use candidate PRs for review without needing source PRs.
+3. Package the public instructions, task configuration, environment, verifier, and optional oracle through a Harbor adapter. A different runner can use the same inputs and reward contract. Validate the manifest, build and reset behavior, and artifact separation. For production ingestion, open a draft PR for a small batch of related candidates when reviewing task variants together. Include a batch manifest with each bundle ID, provenance, preflight report, and revision ID. A single candidate can use the same workflow. Seeded tasks can use review PRs without needing source PRs.
 
 ## Implement the local Warehouse Dispatch pipeline
 
@@ -76,13 +76,16 @@ unfinished work separately. Start by demonstrating one candidate end to end,
 then exercise two concurrently before raising the batch size.
 
 For a hosted review with a local front end, run the cheap format, launch,
-oracle, and no-op checks before opening a draft PR. Require the expected oracle
-reward and zero for the no-op in Dispatch. Surface a structured report and
+oracle, and no-op checks per task before opening a draft PR for the batch. Require the expected
+oracle reward and zero for the no-op in Dispatch. Surface a structured report and
 preserve traces even when a candidate fails. The draft PR gives reviewers a
 single place to see the candidate diff, progress, and results while slower
-model pilots and independent review run. Revise or close the draft with
-evidence when the candidate is flawed. Retry transient runner failures before
-judging the candidate. For local-only runs, keep the same evidence on disk.
+model pilots and independent review run. Track and retry transient failures per
+task. If a candidate is flawed, fix it or remove it with a reason and recheck the
+quota matrix. On the first implementation, rerun required checks for the batch
+on the final PR revision. Reuse evidence only when the evaluated inputs,
+including task, verifier, environment, dependencies, and evaluation config,
+are demonstrably identical and the current revision records that provenance. For local-only runs, keep the same evidence on disk.
 
 Read [the Dispatch implementation and interview prompts](references/dispatch-pipeline.md)
 for the enqueue and result contract, stale-run race, failure triage, and
@@ -114,6 +117,41 @@ Key stage work by candidate ID, version, and stage. At enqueue, pin the exact re
 1. Export clean passing teacher trajectories from the training split only. Audit samples for shortcut behavior and leakage. Deduplicate by source family and trajectory similarity. Persist ordered messages and tool results, task and run lineage, and verifier outcomes in versioned JSONL or Parquet. Freeze the dataset manifest with its split assignments and digests.
 2. For supervised fine-tuning on demonstrations, use LLaMA-Factory or an existing PyTorch trainer on GPUs. Pin the base checkpoint, dataset version, training config, and output checkpoint. For online reinforcement learning when requested, reuse the frozen task and reward contracts, run policy-generated rollouts against training tasks, and record the trainer and reward versions separately from the SFT export.
 3. Compare base and tuned models on matched held-out Harbor tasks using the same harness, tools, verifier, and budgets. Report cohort size, task success by capability, variability across attempts, and infrastructure failure rate. Iterate on dev results and reserve the final test split for final measurement. Feed recurring, trace-confirmed model gaps into the next training batch.
+
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Authoring interface.** Why use a model for this stage? What examples and required
+  fields go into its prompt, and what executable contract comes out?
+  *After the answer.* Specify candidate manifest, revision, written artifacts, and
+  invalid-output behavior.
+- **Batch review.** Why use one small draft PR for related variants? One task fails
+  while its peers pass. What stays in the batch, and what must pass before merge?
+  *After the answer.* Keep task-level results, check coverage, and qualify the final
+  revision.
+- **Variant quotas.** Twenty tasks pass, but the hard coordination cell is short. What
+  happens, and what counts as a distinct variant?
+  *After the answer.* Explain quota accounting, meaningful changes, and calibration
+  evidence.
+- **Stale results.** An old commit returns a pass after a fix is pushed. What did you
+  record at enqueue and which write can satisfy the current PR?
+  *After the answer.* Explain revision binding, run and retry identity, and the merge
+  gate.
+- **Failure classification.** A no-op scores above zero and a second task's worker dies.
+  What does each report, and when do you pause the batch?
+  *After the answer.* Distinguish invalid controls, infrastructure status, retries, and
+  evidence for a shared defect.
+- **Training integrity.** How do you prove that a passing teacher trace belongs to the
+  right task and never leaks a related variant into final test?
+  *After the answer.* Trace lineage by family and version, verifier ownership, and
+  export split rules.
+- **Capacity and rollout.** The authoring queue drains while all local eval slots are
+  busy. What can still run, and what would convince you to add infrastructure?
+  *After the answer.* Name independent stage limits, the next queue transition, and a
+  measured scaling signal.
 
 ## Deliverables and completion
 

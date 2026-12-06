@@ -92,6 +92,36 @@ a result because its trusted input is missing, emit an unscored error with a
 null reward. Use a stable diagnostic for each decision and check that a
 successful simulator run cannot write or substitute the trusted score.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Trusted evidence.** Two traces end at the same dock pose, and one clips an obstacle
+  between samples. What evidence proves which one passes?
+  *After the answer.* Specify enough observability and sampling to decide the
+  requirement.
+- **Score semantics.** An agent finishes nine deliveries on time and violates a hard
+  constraint on the tenth. How would binary and partial credit each change policy
+  incentives?
+  *After the answer.* Separate constraints, aggregation, and the interpretation of a
+  score.
+- **Ambiguity.** Two valid solutions disagree on event order at a deadline boundary.
+  What does your grader do, and where is the agreed rule recorded?
+  *After the answer.* Show a boundary fixture or identify the missing contract decision.
+- **Control diagnosis.** The oracle passes and the no-op also passes. What artifact do
+  you inspect first and what would distinguish a bad fixture from a permissive
+  assertion?
+  *After the answer.* Give the first check and a discriminating negative control.
+- **Missing evidence.** The required event log is truncated, but the final state looks
+  right. What status and evidence do you return?
+  *After the answer.* Explain the impact on scoring, aggregation, and retry eligibility.
+- **Grader change.** A verifier fix retroactively changes some results. When can you
+  rescore stored artifacts and when do you need fresh attempts?
+  *After the answer.* Name version lineage, evidence sufficiency, and how you compare
+  reports.
+
 ## Reference patterns
 
 Study the verifier and qualification artifacts in [Warehouse Frontier Bench](https://github.com/mmandapa/warehouse-frontier-bench),

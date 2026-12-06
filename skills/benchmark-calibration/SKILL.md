@@ -110,6 +110,36 @@ the score. Predeclare a pilot decision rule. For example, retire a pair if the
 public reference cannot solve both, or if a metadata-only baseline can
 reliably distinguish them. Keep all measurements from replaced versions.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Ceiling.** Your strongest model passes every case. What pilot distinguishes missing
+  variant coverage from a task whose best strategy is trivial?
+  *After the answer.* Use traces and a matched variant that tests a specific competing
+  explanation.
+- **Floor.** Every model fails one case and the oracle passes. How would you distinguish
+  genuine difficulty, unfair access, and a grading defect?
+  *After the answer.* Make the reference obey the same information and budget, then pick
+  a discriminating control.
+- **Capability versus budget.** Removing a time cap improves Dispatch scores. Which
+  clock did you change, and how do you tell planning difficulty from budget pressure?
+  *After the answer.* Propose a paired change and hold competing factors fixed.
+- **Tier assignment.** One medium variant performs like easy. How much evidence do you
+  need to relabel it or revise it?
+  *After the answer.* Give a small pilot, a decision threshold or criterion, and the
+  uncertainty.
+- **Selection bias.** You adjusted the suite repeatedly using the same strong model. How
+  would you measure generalization now?
+  *After the answer.* Define held-out families, version freeze, and what was used for
+  development.
+- **Pilot allocation.** You have budget for twenty fresh runs. How do you allocate them
+  across cases, models, and repeats?
+  *After the answer.* Tie the allocation to the specific uncertainty and say what
+  outcome would change the next experiment.
+
 ## Reference patterns
 
 Use the qualification and model-result reports in [Warehouse Frontier Bench](https://github.com/mmandapa/warehouse-frontier-bench),

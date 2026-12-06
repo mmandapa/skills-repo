@@ -128,6 +128,35 @@ artifacts. Compare an existing batch CLI before adding a broker or
 distributed store. Name the bottleneck or durability requirement that
 would justify each additional component.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Attempt lifecycle.** Walk through an attempt from provision to publish. What are the
+  state transitions and which component owns each write?
+  *After the answer.* Name logical attempt and execution IDs, terminal states, and the
+  result commit point.
+- **Clock contract.** The model API stalls while the simulator is waiting for a command.
+  Which clock advances and what status does each timeout produce?
+  *After the answer.* Separate world semantics, provider latency, and scoring.
+- **Crash window.** A worker uploads trajectories and dies before finalizing the result.
+  What can a replacement safely reuse and how do you prevent two completions?
+  *After the answer.* Explain sealed artifacts, retries, and the idempotent commit.
+- **Grader boundary.** When does a failed grading job reuse sealed inputs instead of
+  starting a fresh policy execution?
+  *After the answer.* Identify the versioned evidence contract and distinct failure
+  statuses.
+- **Schema evolution.** A new event schema ships while workers still process the
+  previous version. What can readers accept and how would you roll back?
+  *After the answer.* Name the compatibility boundary and version behavior for pending
+  work.
+- **Architecture choice.** Why start with one host? Which measurements or durability
+  needs justify a queue, database, or separate workers?
+  *After the answer.* Show the first vertical slice and the signal for each added
+  dependency.
+
 ## Reference patterns
 
 Use the process and offline-verifier split in [Warehouse Frontier Bench](https://github.com/mmandapa/warehouse-frontier-bench),

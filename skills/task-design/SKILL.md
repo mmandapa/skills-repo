@@ -116,6 +116,36 @@ partially exercised, and unrun checks. Hand the contract to
 `environment-generation`, `scoring-and-verifier-design`, and
 `harbor-task-packaging`.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Decision and stakes.** What is the first consequential decision an agent makes, and
+  what real workflow justifies it?
+  *After the answer.* Give two plausible actions with different outcomes.
+- **Information fairness.** The reference succeeds by anticipating an unannounced lane
+  closure. How would you prove the case is solvable with the agent's observations?
+  *After the answer.* Walk through the observation timeline and a feasible reference
+  policy under the same constraints.
+- **Contract boundaries.** Two implementations satisfy the goal differently. Which
+  constraints must both obey, and what is the smallest example that separates a hard
+  requirement from a suggested strategy?
+  *After the answer.* Identify observable evidence for success and forbidden behavior.
+- **Variant design.** How would you make an easier and a harder variant while preserving
+  the capability being assessed?
+  *After the answer.* Name what changes, what stays fixed, and how you would detect a
+  shift to a different capability.
+- **Shortcut diagnosis.** An agent can meet the output format without taking the
+  intended action. What changes, if any, belong in the instructions, environment, or
+  grader?
+  *After the answer.* Use a concrete shortcut trace and a valid alternative.
+- **Build handoff.** You have 45 minutes. Which files and interfaces do you implement
+  first, and what do you run to show the task works?
+  *After the answer.* Trace one complete episode with its action, artifact, expected
+  outcome, and negative control.
+
 ## Reference patterns
 
 Trace one public task in [Warehouse Frontier Bench](https://github.com/mmandapa/warehouse-frontier-bench),

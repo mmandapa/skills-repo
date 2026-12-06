@@ -14,9 +14,10 @@ Exercise the complete path with one candidate, then run two in parallel before
 scaling to the target batch of twenty accepted tasks. Keep stage limits
 independent. A bounded thread pool can handle concurrent model API calls.
 If Harbor runs in subprocesses, cap active runner processes based on local
-resources. A candidate that clears local checks can open its draft and queue
-its pilots while another candidate uses the last eval slot. Its pilots wait
-for capacity.
+resources. A candidate that clears local checks can join a draft PR and queue its
+pilots while another candidate uses the last eval slot. Its pilots wait for
+capacity. Start with four or five related variants per draft as a review
+heuristic for a twenty-task batch. Track evidence and retries per task.
 
 ## Dispatch variant quotas
 

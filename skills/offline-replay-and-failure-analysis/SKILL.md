@@ -79,6 +79,34 @@ agreement for the observed runs. A changed time-of-acceptance with unchanged
 actions points to a clock or scheduling comparison. Neither establishes
 identical execution traces.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Claim selection.** The same reward recomputes offline. Which failure hypotheses does
+  that test, and what would you still need to prove execution replay?
+  *After the answer.* Name the mode and exact remaining artifact dependencies.
+- **First divergence.** Two runs diverge half way through. What event or state
+  fingerprint do you compare first, and how do you distinguish time, inputs, and
+  behavior?
+  *After the answer.* Identify stable event ordering and an ordered narrowing procedure.
+- **Unavailable input.** You have the trace and seed, but the image digest or model
+  response is missing. What analysis can still be done and how do you report it?
+  *After the answer.* Name the strongest supported claim and the missing dependency.
+- **Counterfactual.** You replay old actions on a new simulator and they fail. What
+  could that establish about the change?
+  *After the answer.* Distinguish action replay from how a policy responds to different
+  observations.
+- **Obsolete grader.** A fixed verifier changes historical outcomes. What records do you
+  keep and what makes scores comparable?
+  *After the answer.* Explain immutable originals, derived results, and lineage.
+- **Cold handoff.** Another engineer gets one incident bundle tomorrow. What single
+  command do they run and what report distinguishes their failure from yours?
+  *After the answer.* Specify inputs, versions, expected outputs, and error
+  classification.
+
 ## Reference patterns
 
 Use the saved trajectories, diagnostics, manifests, and offline replay reports

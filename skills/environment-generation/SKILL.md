@@ -82,6 +82,39 @@ seed policy, fixture-generation plan, versioning/checksum plan, control cases,
 and feasibility evidence. Hand it to `scoring-and-verifier-design`,
 `evaluation-isolation-and-guardrails`, and `harbor-task-packaging`.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Event order.** A lane closes on the tick a cart requests it. Walk through reveal,
+  validation, state update, observation, and scoring. Which order did you choose and
+  why?
+  *After the answer.* Use one exact boundary example, including when the agent can see
+  the closure.
+- **Atomic transitions.** Two carts request the same lane or the same parking node in
+  one tick. What state is read, how is the winner determined, and what does each cart
+  observe?
+  *After the answer.* Specify tie-breaking and prove a failed action cannot partially
+  update ownership.
+- **Reset and reproducibility.** The same fixture seed gives different episodes when
+  workers run concurrently. What do you pin and where do you look first?
+  *After the answer.* Identify random streams, initialization inputs, environment
+  version, and a test that reproduces the issue.
+- **Observation boundary.** What information must stay private, and where could it still
+  leak through an observation, error, or artifact?
+  *After the answer.* Describe the public projection and a contrasting fixture that
+  tests it.
+- **Time and retries.** An action times out at the client after the simulator applies
+  it. What does a retry do?
+  *After the answer.* Specify action identity, update semantics, and recovery for the
+  selected API.
+- **Fixture generation.** How do you reject impossible generated cases and tell
+  infeasibility from a poor reference policy?
+  *After the answer.* Name invariants, the reference's constraints, and the diagnostic
+  kept with rejected fixtures.
+
 ## Reference patterns
 
 Use the reset/step contract in the [Gymnasium environment guide](https://gymnasium.farama.org/tutorials/gymnasium_basics/environment_creation/),

@@ -88,6 +88,33 @@ Return a package tree, resolved configuration, public/private boundary report,
 control matrix, lint and qualification commands, manifest/checksum, artifact
 locations, and an explicit list of checks not run.
 
+## Founder-style design interview
+
+In interview mode, ask one question at a time and let the candidate finish.
+Follow their answer into a concrete interface, failure case, or verification
+step. Use the review criteria after they answer or when they ask for feedback.
+
+- **Package contract.** Which files must the runner, agent, verifier, and oracle each
+  see? Walk through how one candidate becomes a runnable package.
+  *After the answer.* Identify the package contract and who owns each artifact.
+- **Reproducible build.** The same task builds on your machine and fails on the runner.
+  Which identities and build logs would you compare first?
+  *After the answer.* Name source revision, image digest, dependency lock, runtime, and
+  platform.
+- **Qualification controls.** Which checks can be run before a PR, and which require the
+  published package on the target runtime?
+  *After the answer.* Use a pass/fail plan with expected oracle and no-op outcomes.
+- **Result semantics.** Harbor exits before writing reward on one attempt and writes
+  zero on another. How does the adapter represent each?
+  *After the answer.* State what is persisted and who can assign a valid reward.
+- **Offline execution.** How would an offline worker obtain the exact image,
+  dependencies, and private verifier inputs?
+  *After the answer.* Describe staged artifacts, integrity checks, and missing-input
+  behavior.
+- **Packaging change.** A base image refresh changes the package digest but task text is
+  identical. Which qualifications do you rerun and why?
+  *After the answer.* Trace dependency impact and scope the resulting release claim.
+
 ## Reference patterns
 
 Study the task layouts and qualification artifacts in [Warehouse Frontier Bench](https://github.com/mmandapa/warehouse-frontier-bench)
