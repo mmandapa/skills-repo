@@ -22,6 +22,30 @@ Reuse `/Users/maharshi12/skills-repo` if it’s already checked out. Otherwise, 
 Verify that the links resolve to their `SKILL.md` files, that one skill’s local examples and upstream references are readable, and that the pack’s tests pass. Tell me whether I need to reopen Codex and how to confirm `$benchmark-design` appears in the skill picker.
 ```
 
+## Use skills from the Codex command menu
+
+1. After running the setup prompt, open a Codex session in the repo you want
+   to work on.
+2. In the **Codex CLI composer**, type `/skills` and press Enter. Select a
+   skill such as `benchmark-calibration`, then add your request and send it.
+3. You can also select a skill from the composer’s skill picker. In the CLI
+   or IDE, type `$` and select the skill by name. For example, select
+   `$benchmark-design` and add “Design a suite for detecting misleading
+   performance results.”
+
+The built-in slash command is `/skills`. Individual skills appear in its
+picker and use `$skill-name` mentions in prompts. The setup prompt installs
+the skill folders for discovery, so invoking them requires no shell
+executable. If the picker is missing the pack after setup, restart Codex and
+check that the `~/.agents/skills` links still resolve.
+[Codex commands](https://learn.chatgpt.com/docs/developer-commands#use-skills-with-skills) ·
+[Skill invocation and discovery](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills)
+
+For a favorite workflow in the Codex CLI, open `/presets` and press `n`
+to save a complete skill prompt in a numbered slot. Open `/presets` and
+press that number to run it again.
+[Codex presets](https://learn.chatgpt.com/docs/developer-commands#reuse-prompts-and-commands-with-presets)
+
 ## Inventory and routing
 
 | Skill | Invoke when | Primary output | Next handoff |
