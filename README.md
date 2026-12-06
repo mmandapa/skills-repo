@@ -10,6 +10,18 @@ test-driven-development, writing-plans, systematic-debugging, and
 verification-before-completion skills as the coding/design layer when creating
 or modifying this pack; these skills own frontier-benchmark decisions.
 
+## Setup prompt for Codex
+
+Paste this into Codex to set up the pack for use across repos on your Mac.
+
+```text
+Set up my private skill pack at `mmandapa/skills-repo` so I can invoke its 11 skills from any repo in a new Codex session on this Mac.
+
+Reuse `/Users/maharshi12/skills-repo` if it’s already checked out. Otherwise, clone it with its submodules. Make sure all eight pinned upstream references are present, then symlink each skill folder into `~/.agents/skills`. Preserve any existing skill with the same name and report the conflict. Check that the Superpowers plugin is available separately.
+
+Verify that the links resolve to their `SKILL.md` files, that one skill’s local examples and upstream references are readable, and that the pack’s tests pass. Tell me whether I need to reopen Codex and how to confirm `$benchmark-design` appears in the skill picker.
+```
+
 ## Inventory and routing
 
 | Skill | Invoke when | Primary output | Next handoff |
