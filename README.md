@@ -19,7 +19,9 @@ Set up my private skill pack at `mmandapa/skills-repo` so I can invoke its 11 sk
 
 Reuse `/Users/maharshi12/skills-repo` if it’s already checked out. Otherwise, clone it with its submodules. Make sure all eight pinned upstream references are present, then symlink each skill folder into `~/.agents/skills`. Preserve any existing skill with the same name and report the conflict. Check that the Superpowers plugin is available separately.
 
-Verify that the links resolve to their `SKILL.md` files, that one skill’s local examples and upstream references are readable, and that the pack’s tests pass. Tell me whether I need to reopen Codex and how to confirm `$benchmark-design` appears in the skill picker.
+Verify that the links resolve to their `SKILL.md` files, that one skill’s local examples and upstream references are readable, and that the pack’s tests pass.
+
+Show me how to use the skills from the Codex composer. In the Codex CLI, have me open a session in another repo, enter `/skills`, select `benchmark-design`, and add my request. Show the direct `$benchmark-design` picker option too. Set up skill discovery so invocation requires no shell executable. Tell me whether I need to reopen Codex and how to check that the pack appears.
 ```
 
 ## Use skills from the Codex command menu
