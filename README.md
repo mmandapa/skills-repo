@@ -15,7 +15,7 @@ or modifying this pack; these skills own frontier-benchmark decisions.
 Paste this into Codex to set up the pack for use across repos on your Mac.
 
 ```text
-Set up my private skill pack at `mmandapa/skills-repo` so I can invoke its 11 skills from any repo in a new Codex session on this Mac.
+Set up my skill pack at `mmandapa/skills-repo` so I can invoke its 12 skills from any repo in a new Codex session on this Mac.
 
 Reuse `/Users/maharshi12/skills-repo` if it’s already checked out. Otherwise, clone it with its submodules. Make sure all eight pinned upstream references are present, then symlink each skill folder into `~/.agents/skills`. Preserve any existing skill with the same name and report the conflict. Check that the Superpowers plugin is available separately.
 
@@ -63,11 +63,14 @@ press that number to run it again.
 | `eval-framework-design` | Runtime lifecycle, clocks, schemas, and artifacts need architecture | Framework architecture brief | `evaluation-isolation-and-guardrails`, `scaling-eval-runs` |
 | `scaling-eval-runs` | A qualified eval must run across cases/models/repeats | Batch execution and reconciliation plan | `offline-replay-and-failure-analysis`, `trace-scanners` |
 | `trace-scanners` | Traces need structured failure and shortcut analysis | Scanner spec/report | `benchmark-calibration`, `offline-replay-and-failure-analysis` |
+| `rl-task-and-training-data-pipeline` | Task sourcing, qualification, agent rollouts, and training export need one pipeline | Pipeline design or implementation with versioned task and data artifacts | `task-design`, `scoring-and-verifier-design`, `scaling-eval-runs` |
 
 For an ambiguous capability brief, start with the discovery step in
 `benchmark-design`. For “make this harder” or a ceiling on an existing
 suite, start with `benchmark-calibration` and inspect saved strong attempts
 before redesigning task families.
+
+The [RL task and training-data architecture diagram](docs/architecture/RL_Task_Pipeline_General_Architecture.png) shows the source adapters and shared release pipeline.
 
 ## Example invocations
 
