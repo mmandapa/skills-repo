@@ -2,7 +2,8 @@
 
 This pack covers the Warehouse Frontier Bench-style workflow from capability
 brief to benchmark design, executable task, trusted grading, isolation,
-packaging, calibration, scaling, replay, and trace analysis. Each skill is
+packaging, calibration, scaling, replay, trace analysis, and internal
+annotation and authoring apps. Each skill is
 standalone and has trigger metadata so it can be invoked independently.
 
 The Superpowers plugin remains separate and unchanged. Use its writing-skills,
@@ -15,7 +16,7 @@ or modifying this pack; these skills own frontier-benchmark decisions.
 Paste this into Codex to set up the pack for use across repos on your Mac.
 
 ```text
-Set up my skill pack at `mmandapa/skills-repo` so I can invoke its 12 skills from any repo in a new Codex session on this Mac.
+Set up my skill pack at `mmandapa/skills-repo` so I can invoke all skills from any repo in a new Codex session on this Mac.
 
 Reuse `/Users/maharshi12/skills-repo` if it’s already checked out. Otherwise, clone it with its submodules. Make sure all eight pinned upstream references are present, then symlink each skill folder into `~/.agents/skills`. Preserve any existing skill with the same name and report the conflict. Check that the Superpowers plugin is available separately.
 
@@ -64,6 +65,8 @@ press that number to run it again.
 | `scaling-eval-runs` | A qualified eval must run across cases/models/repeats | Batch execution and reconciliation plan | `offline-replay-and-failure-analysis`, `trace-scanners` |
 | `trace-scanners` | Traces need structured failure and shortcut analysis | Scanner spec/report | `benchmark-calibration`, `offline-replay-and-failure-analysis` |
 | `rl-task-and-training-data-pipeline` | Task sourcing, qualification, agent rollouts, and training export need one pipeline | Pipeline design or implementation with versioned task and data artifacts | `task-design`, `scoring-and-verifier-design`, `scaling-eval-runs` |
+| `annotation-and-review-apps` | Contributors need annotation, browser capture, or human review tooling | Evidence, review, and export contracts with one working flow | `trace-scanners`, `rl-environment-authoring-apps` |
+| `rl-environment-authoring-apps` | Domain experts need a guided way to create runnable tasks | Versioned authoring, preview, qualification, and publishing flow | `environment-generation`, `harbor-task-packaging`, `rl-task-and-training-data-pipeline` |
 
 For an ambiguous capability brief, start with the discovery step in
 `benchmark-design`. For “make this harder” or a ceiling on an existing
@@ -85,6 +88,8 @@ The [RL task and training-data architecture diagram](docs/architecture/RL_Task_P
 - `eval-framework-design`: “Design the per-case lifecycle, clock, artifact, and status schemas for this evaluation.”
 - `scaling-eval-runs`: “Size 50,000 attempts for a ten-hour window. Identify the likely bottleneck and show how to test it.”
 - `trace-scanners`: “Scan saved traces for forbidden actions, late decisions, and evidence of a shortcut.”
+- `annotation-and-review-apps`: “Build an app that records an authorized multi-tab workflow and lets a reviewer approve the evidence.”
+- `rl-environment-authoring-apps`: “Build an internal authoring app where an engineer can submit a CAD task and preview its grading controls.”
 
 ## Quality gate
 
