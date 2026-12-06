@@ -1,0 +1,65 @@
+# Frontier evaluation skill pack
+
+This pack covers the Warehouse Frontier Bench-style workflow from capability
+brief to benchmark design, executable task, trusted grading, isolation,
+packaging, calibration, scaling, replay, and trace analysis. Each skill is
+standalone and has trigger metadata so it can be invoked independently.
+
+The Superpowers plugin remains separate and unchanged. Use its writing-skills,
+test-driven-development, writing-plans, systematic-debugging, and
+verification-before-completion skills as the coding/design layer when creating
+or modifying this pack; these skills own frontier-benchmark decisions.
+
+## Inventory and routing
+
+| Skill | Invoke when | Primary output | Next handoff |
+|---|---|---|---|
+| `benchmark-design` | A capability brief needs a suite-level claim and world | Benchmark brief and claim-to-case map | `task-design`, `scoring-and-verifier-design` |
+| `task-design` | One independently runnable task is needed | Task contract and worked episode | `environment-generation`, `scoring-and-verifier-design` |
+| `environment-generation` | A contract must become an executable world | State/transition and fixture contract | `scoring-and-verifier-design`, `evaluation-isolation-and-guardrails` |
+| `scoring-and-verifier-design` | Requirements need trusted evidence and grading | Verifier and control matrix | `harbor-task-packaging`, `benchmark-calibration` |
+| `evaluation-isolation-and-guardrails` | Runtime boundaries need enforcement evidence | Boundary matrix and probes | `harbor-task-packaging`, `eval-framework-design` |
+| `harbor-task-packaging` | Components must become a reproducible Harbor task | Package manifest and qualification report | `benchmark-calibration`, `offline-replay-and-failure-analysis` |
+| `benchmark-calibration` | Pilots must tune difficulty and validity | Calibration report and matched variants | `benchmark-design`, `offline-replay-and-failure-analysis` |
+| `offline-replay-and-failure-analysis` | Saved artifacts need rescore/replay/rerun interpretation | Replay/failure report | `benchmark-calibration`, `trace-scanners` |
+| `eval-framework-design` | Runtime lifecycle, clocks, schemas, and artifacts need architecture | Framework architecture brief | `evaluation-isolation-and-guardrails`, `scaling-eval-runs` |
+| `scaling-eval-runs` | A qualified eval must run across cases/models/repeats | Batch execution and reconciliation plan | `offline-replay-and-failure-analysis`, `trace-scanners` |
+| `trace-scanners` | Traces need structured failure and shortcut analysis | Scanner spec/report | `benchmark-calibration`, `offline-replay-and-failure-analysis` |
+
+For an ambiguous capability brief, start with the discovery step in
+`benchmark-design`. For “make this harder” or a ceiling on an existing
+suite, start with `benchmark-calibration` and inspect saved strong attempts
+before redesigning task families.
+
+## Example invocations
+
+- `benchmark-design`: “Design a benchmark for whether an agent knows when a promising experimental result is trustworthy.”
+- `task-design`: “Turn the selected clinical-trial monitoring workflow into one runnable task with two valid policies.”
+- `environment-generation`: “Specify the simulator, hidden state, seeds, fixtures, and reset contract for this task.”
+- `scoring-and-verifier-design`: “Grade the task using event history and reject the constraint-violating shortcut.”
+- `evaluation-isolation-and-guardrails`: “Prove the model adapter can use the inference endpoint while policy and verifier stay offline.”
+- `harbor-task-packaging`: “Package the frozen task, controls, private fixtures, and qualification checks as a Harbor task.”
+- `benchmark-calibration`: “Use reference, weak, and repeated pilots to find whether the suite is too easy or mismeasured.”
+- `offline-replay-and-failure-analysis`: “Explain what a matching offline rescore establishes and what remains uncertain.”
+- `eval-framework-design`: “Design the per-case lifecycle, clock, artifact, and status schemas for this evaluation.”
+- `scaling-eval-runs`: “Size 50,000 attempts for a ten-hour window. Identify the likely bottleneck and show how to test it.”
+- `trace-scanners`: “Scan saved traces for forbidden actions, late decisions, and evidence of a shortcut.”
+
+## Quality gate
+
+Before shipping a new or changed skill, apply the Superpowers writing-skills
+workflow: write pressure prompts first, obtain a baseline, make the smallest
+skill change that addresses the observed failure, rerun the prompts, and score
+realism, capability alignment, meaningful choices, verifier credibility,
+shortcut resistance, implementation completeness, and interpretability. Label
+unrun checks explicitly.
+
+See the [pressure prompts](tests/skill-pressure-prompts.md), [before/after
+review](tests/pressure-results.md), and [source notes](references/source-notes.md).
+The [addendum pressure results](tests/addendum-pressure-results.md) cover
+discovery, strong-model ceilings, frontier difficulty, and overnight sizing.
+See [local upstream checkouts](references/upstream/index.md) for the source
+and skill references cloned into this workspace.
+The [document-rendering rollout](skills/task-design/references/rendering-rollout.md)
+shows the target level of specificity. Run its offline controls with
+`python3 -B -m unittest discover -s tests -p test_rendering_example.py`.

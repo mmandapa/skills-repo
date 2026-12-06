@@ -1,0 +1,24 @@
+[submodule "references/upstream/Realtime-Bench"]
+	path = references/upstream/Realtime-Bench
+	url = https://github.com/RealtimeAgents/Realtime-Bench.git
+[submodule "references/upstream/harbor"]
+	path = references/upstream/harbor
+	url = https://github.com/harbor-framework/harbor.git
+[submodule "references/upstream/harbor-docs"]
+	path = references/upstream/harbor-docs
+	url = https://github.com/harbor-framework/docs.git
+[submodule "references/upstream/inspect_ai"]
+	path = references/upstream/inspect_ai
+	url = https://github.com/UKGovernmentBEIS/inspect_ai.git
+[submodule "references/upstream/superpowers"]
+	path = references/upstream/superpowers
+	url = https://github.com/obra/superpowers.git
+[submodule "references/upstream/system-design-skills"]
+	path = references/upstream/system-design-skills
+	url = https://github.com/jeorp/system-design-skills.git
+[submodule "references/upstream/warehouse-frontier-bench"]
+	path = references/upstream/warehouse-frontier-bench
+	url = https://github.com/mmandapa/warehouse-frontier-bench.git
+[submodule "references/upstream/wondelai-skills"]
+	path = references/upstream/wondelai-skills
+	url = https://github.com/wondelai/skills.git
