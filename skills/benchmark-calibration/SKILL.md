@@ -110,35 +110,28 @@ the score. Predeclare a pilot decision rule. For example, retire a pair if the
 public reference cannot solve both, or if a metadata-only baseline can
 reliably distinguish them. Keep all measurements from replaced versions.
 
-## Founder-style design interview
+## Design checks to apply
 
-In interview mode, ask one question at a time and let the candidate finish.
-Follow their answer into a concrete interface, failure case, or verification
-step. Use the review criteria after they answer or when they ask for feedback.
+Apply the relevant checks while designing, implementing, and validating. Make
+routine choices from the task contract, repository, and run evidence. Record
+assumptions that change behavior and distinguish verified checks from checks
+still pending. Ask the user only when a missing requirement materially changes
+the design and cannot be resolved from the available evidence.
 
-- **Ceiling.** Your strongest model passes every case. What pilot distinguishes missing
-  variant coverage from a task whose best strategy is trivial?
-  *After the answer.* Use traces and a matched variant that tests a specific competing
-  explanation.
-- **Floor.** Every model fails one case and the oracle passes. How would you distinguish
-  genuine difficulty, unfair access, and a grading defect?
-  *After the answer.* Make the reference obey the same information and budget, then pick
-  a discriminating control.
-- **Capability versus budget.** Removing a time cap improves Dispatch scores. Which
-  clock did you change, and how do you tell planning difficulty from budget pressure?
-  *After the answer.* Propose a paired change and hold competing factors fixed.
-- **Tier assignment.** One medium variant performs like easy. How much evidence do you
-  need to relabel it or revise it?
-  *After the answer.* Give a small pilot, a decision threshold or criterion, and the
-  uncertainty.
-- **Selection bias.** You adjusted the suite repeatedly using the same strong model. How
-  would you measure generalization now?
-  *After the answer.* Define held-out families, version freeze, and what was used for
-  development.
-- **Pilot allocation.** You have budget for twenty fresh runs. How do you allocate them
-  across cases, models, and repeats?
-  *After the answer.* Tie the allocation to the specific uncertainty and say what
-  outcome would change the next experiment.
+- Diagnose a ceiling from saved traces. Use a matched variant to distinguish missing
+  coverage from a fixed shortcut that solves the decision.
+- For a floor case, compare a reference under the same information and budget with
+  weak and alternate-valid controls. Check fairness and verifier behavior before
+  declaring difficulty.
+- Distinguish world deadlines from provider timeouts. Change one pressure source at
+  a time in matched cases and compare the resulting behavior.
+- Keep proposed difficulty separate from calibrated difficulty. Define a pilot
+  criterion and report evidence and uncertainty before relabeling or revising the
+  variant.
+- After iterating against the same strong model, freeze the task and evaluate on
+  untouched scenario families. Document which models and cases informed development.
+- Allocate fresh runs to the uncertainty that drives the next decision. Specify a
+  result that would justify extra coverage, repeats, or a design change.
 
 ## Reference patterns
 

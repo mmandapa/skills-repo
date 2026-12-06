@@ -128,34 +128,27 @@ artifacts. Compare an existing batch CLI before adding a broker or
 distributed store. Name the bottleneck or durability requirement that
 would justify each additional component.
 
-## Founder-style design interview
+## Design checks to apply
 
-In interview mode, ask one question at a time and let the candidate finish.
-Follow their answer into a concrete interface, failure case, or verification
-step. Use the review criteria after they answer or when they ask for feedback.
+Apply the relevant checks while designing, implementing, and validating. Make
+routine choices from the task contract, repository, and run evidence. Record
+assumptions that change behavior and distinguish verified checks from checks
+still pending. Ask the user only when a missing requirement materially changes
+the design and cannot be resolved from the available evidence.
 
-- **Attempt lifecycle.** Walk through an attempt from provision to publish. What are the
-  state transitions and which component owns each write?
-  *After the answer.* Name logical attempt and execution IDs, terminal states, and the
-  result commit point.
-- **Clock contract.** The model API stalls while the simulator is waiting for a command.
-  Which clock advances and what status does each timeout produce?
-  *After the answer.* Separate world semantics, provider latency, and scoring.
-- **Crash window.** A worker uploads trajectories and dies before finalizing the result.
-  What can a replacement safely reuse and how do you prevent two completions?
-  *After the answer.* Explain sealed artifacts, retries, and the idempotent commit.
-- **Grader boundary.** When does a failed grading job reuse sealed inputs instead of
-  starting a fresh policy execution?
-  *After the answer.* Identify the versioned evidence contract and distinct failure
-  statuses.
-- **Schema evolution.** A new event schema ships while workers still process the
-  previous version. What can readers accept and how would you roll back?
-  *After the answer.* Name the compatibility boundary and version behavior for pending
-  work.
-- **Architecture choice.** Why start with one host? Which measurements or durability
-  needs justify a queue, database, or separate workers?
-  *After the answer.* Show the first vertical slice and the signal for each added
-  dependency.
+- Define the attempt state machine from provision to publish. Assign write
+  authority, logical and execution IDs, terminal states, and the result commit
+  point.
+- Define how semantic and wall clocks behave during provider stalls and map each
+  timeout to its own result status.
+- Test a crash after artifact upload and before result commit. Specify how sealed
+  artifacts can be reused and how duplicate completions are prevented.
+- Retry grading against sealed evidence when that evidence remains valid. Start a
+  clean execution when the failure invalidates the policy run.
+- Version event schemas and define compatibility for readers, active workers, queued
+  attempts, and rollback.
+- Build the smallest single-host slice first when the contract permits. Tie each
+  infrastructure addition to a measured limit or a durability requirement.
 
 ## Reference patterns
 

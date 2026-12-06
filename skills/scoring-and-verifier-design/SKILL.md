@@ -92,35 +92,27 @@ a result because its trusted input is missing, emit an unscored error with a
 null reward. Use a stable diagnostic for each decision and check that a
 successful simulator run cannot write or substitute the trusted score.
 
-## Founder-style design interview
+## Design checks to apply
 
-In interview mode, ask one question at a time and let the candidate finish.
-Follow their answer into a concrete interface, failure case, or verification
-step. Use the review criteria after they answer or when they ask for feedback.
+Apply the relevant checks while designing, implementing, and validating. Make
+routine choices from the task contract, repository, and run evidence. Record
+assumptions that change behavior and distinguish verified checks from checks
+still pending. Ask the user only when a missing requirement materially changes
+the design and cannot be resolved from the available evidence.
 
-- **Trusted evidence.** Two traces end at the same dock pose, and one clips an obstacle
-  between samples. What evidence proves which one passes?
-  *After the answer.* Specify enough observability and sampling to decide the
-  requirement.
-- **Score semantics.** An agent finishes nine deliveries on time and violates a hard
-  constraint on the tenth. How would binary and partial credit each change policy
-  incentives?
-  *After the answer.* Separate constraints, aggregation, and the interpretation of a
-  score.
-- **Ambiguity.** Two valid solutions disagree on event order at a deadline boundary.
-  What does your grader do, and where is the agreed rule recorded?
-  *After the answer.* Show a boundary fixture or identify the missing contract decision.
-- **Control diagnosis.** The oracle passes and the no-op also passes. What artifact do
-  you inspect first and what would distinguish a bad fixture from a permissive
-  assertion?
-  *After the answer.* Give the first check and a discriminating negative control.
-- **Missing evidence.** The required event log is truncated, but the final state looks
-  right. What status and evidence do you return?
-  *After the answer.* Explain the impact on scoring, aggregation, and retry eligibility.
-- **Grader change.** A verifier fix retroactively changes some results. When can you
-  rescore stored artifacts and when do you need fresh attempts?
-  *After the answer.* Name version lineage, evidence sufficiency, and how you compare
-  reports.
+- Map each rule to trusted evidence. For collision-free docking, test two traces
+  with the same final pose and different intervening motion.
+- Define how hard violations interact with partial credit and aggregation. Compare
+  incentives on a case with high completion and one constraint violation.
+- Resolve deadline tie-breaking against the task contract and add a boundary
+  fixture. Escalate only if the underlying scoring requirement is genuinely
+  unsettled.
+- If the oracle and no-op both pass, inspect the initial state and grader evidence,
+  then use a discriminating negative control to locate the defect.
+- Return an unscorable status when a required event log is incomplete. Specify how
+  it affects aggregation and when retry is appropriate.
+- Version grader changes. Rescore only when saved evidence satisfies the new
+  verifier, preserve original scores, and rerun when required evidence is absent.
 
 ## Reference patterns
 

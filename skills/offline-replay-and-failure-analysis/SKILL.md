@@ -79,33 +79,28 @@ agreement for the observed runs. A changed time-of-acceptance with unchanged
 actions points to a clock or scheduling comparison. Neither establishes
 identical execution traces.
 
-## Founder-style design interview
+## Design checks to apply
 
-In interview mode, ask one question at a time and let the candidate finish.
-Follow their answer into a concrete interface, failure case, or verification
-step. Use the review criteria after they answer or when they ask for feedback.
+Apply the relevant checks while designing, implementing, and validating. Make
+routine choices from the task contract, repository, and run evidence. Record
+assumptions that change behavior and distinguish verified checks from checks
+still pending. Ask the user only when a missing requirement materially changes
+the design and cannot be resolved from the available evidence.
 
-- **Claim selection.** The same reward recomputes offline. Which failure hypotheses does
-  that test, and what would you still need to prove execution replay?
-  *After the answer.* Name the mode and exact remaining artifact dependencies.
-- **First divergence.** Two runs diverge half way through. What event or state
-  fingerprint do you compare first, and how do you distinguish time, inputs, and
-  behavior?
-  *After the answer.* Identify stable event ordering and an ordered narrowing procedure.
-- **Unavailable input.** You have the trace and seed, but the image digest or model
-  response is missing. What analysis can still be done and how do you report it?
-  *After the answer.* Name the strongest supported claim and the missing dependency.
-- **Counterfactual.** You replay old actions on a new simulator and they fail. What
-  could that establish about the change?
-  *After the answer.* Distinguish action replay from how a policy responds to different
-  observations.
-- **Obsolete grader.** A fixed verifier changes historical outcomes. What records do you
-  keep and what makes scores comparable?
-  *After the answer.* Explain immutable originals, derived results, and lineage.
-- **Cold handoff.** Another engineer gets one incident bundle tomorrow. What single
-  command do they run and what report distinguishes their failure from yours?
-  *After the answer.* Specify inputs, versions, expected outputs, and error
-  classification.
+- State whether the evidence supports rescoring, action replay, policy rerun, or a
+  fresh attempt. Check the inputs required for the selected mode.
+- When runs diverge, compare ordered event and state fingerprints to locate the
+  first difference. Check clocks and inputs before attributing the difference to
+  behavior.
+- If the original image or model response is missing, run the strongest available
+  lower-level check and name the missing dependency.
+- Interpret old actions replayed against a new simulator as an action-level
+  comparison. Use a policy rerun to test response to changed observations.
+- Keep original scores immutable when a verifier changes. Link derived scores to
+  source attempts and verifier versions and state which comparisons remain
+  meaningful.
+- Package a reproducible incident with pinned inputs, a runnable command, expected
+  results, and explicit failure statuses.
 
 ## Reference patterns
 

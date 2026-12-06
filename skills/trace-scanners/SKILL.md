@@ -87,35 +87,26 @@ family and clock mode. Report true/false positive and negative counts against
 hand labels and include examples from each bucket when available. Keep labels
 and detector results separate so the same test can catch scanner regressions.
 
-## Founder-style design interview
+## Design checks to apply
 
-In interview mode, ask one question at a time and let the candidate finish.
-Follow their answer into a concrete interface, failure case, or verification
-step. Use the review criteria after they answer or when they ask for feedback.
+Apply the relevant checks while designing, implementing, and validating. Make
+routine choices from the task contract, repository, and run evidence. Record
+assumptions that change behavior and distinguish verified checks from checks
+still pending. Ask the user only when a missing requirement materially changes
+the design and cannot be resolved from the available evidence.
 
-- **Predicate design.** A trace contains a command mentioning a prohibited action. What
-  evidence would prove it actually occurred?
-  *After the answer.* Define a falsifiable predicate tied to trusted events.
-- **Incomplete traces.** A worker dies midway and the scanner sees no violation. What
-  output should it emit?
-  *After the answer.* Distinguish unknown from a complete clean result and attach the
-  missing evidence.
-- **Event semantics.** Two workers emit events with skewed wall clocks. How do you
-  reconstruct a case timeline and handle ambiguous order?
-  *After the answer.* Name per-attempt ordering keys and clock assumptions.
-- **Detector validation.** The scanner flags every known violation and also flags common
-  valid traces. What fixtures and metrics would you use before giving it merge
-  authority?
-  *After the answer.* Discuss labeled near-misses, false positives, and the rollout
-  policy.
-- **Schema rollout.** A tool response changes shape and detections drop to zero. How do
-  you detect scanner breakage and decide which records need reprocessing?
-  *After the answer.* Cover version checks, degradation metrics, and detector lineage.
-- **Scale and actionability.** You have a million long traces and need one actionable
-  report. What is the minimum retained evidence, and how does a reviewer find the exact
-  event?
-  *After the answer.* Specify the processing boundary, linked evidence, and aggregation
-  limits.
+- Translate the rule into a falsifiable trusted-event predicate. Check that command
+  text alone cannot establish action execution.
+- Mark truncated or missing evidence as unknown when a conclusion requires the
+  missing segment. Preserve the gap and relevant event IDs.
+- Use per-attempt event sequence and clock semantics to order events. Mark
+  conclusions that depend on unresolved cross-worker order.
+- Validate against labeled violations, valid cases, and near misses. Set an
+  acceptable false-positive policy before giving a detector blocking authority.
+- Validate schema compatibility, monitor detector coverage, and identify which
+  traces need reprocessing after a schema change.
+- Design for bounded processing and retain exact evidence pointers with aggregated
+  findings. Check that reviewers can inspect the original supporting events.
 
 ## Reference patterns
 

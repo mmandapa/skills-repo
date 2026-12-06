@@ -79,24 +79,3 @@ calendar, and model budget constant. Compare results to the original case
 to check whether deadline pressure drives misses. To test coordination,
 change the competing-cart constraint while keeping the deadlines fixed.
 Treat the runner's timeout as a separate infrastructure setting.
-
-## Live coding interview prompts
-
-Ask one question at a time and wait for the candidate to answer. Keep these
-prompts available as follow-ups while the candidate narrates the implementation.
-
-- What makes twenty generated candidates count as twenty accepted tasks?
-- The total is twenty, but the hard coordination cell is one short. What happens?
-- Two variants differ only by seed. What budget should those runs count toward?
-- What goes into the authoring prompt, and what does the local command return?
-- Why open the draft before full model evals? Which checks must pass first?
-- Candidate A holds the last eval slot. Candidate B just passed local checks.
-  What can B do immediately, and what waits?
-- You push revision B while A is evaluating. A posts a pass after cancellation.
-  What does the worker record, and what does the merge gate check?
-- The no-op earns a positive reward. What is the first thing you inspect?
-  When would you investigate the shared grader?
-- The runner crashes before producing a score. What does it write, where does
-  it write it, and how does the scheduler know which commit and attempt failed?
-- What matched comparison would tell you whether Dispatch is measuring
-  coordination or mainly reflecting deadline pressure?

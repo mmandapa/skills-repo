@@ -116,35 +116,27 @@ partially exercised, and unrun checks. Hand the contract to
 `environment-generation`, `scoring-and-verifier-design`, and
 `harbor-task-packaging`.
 
-## Founder-style design interview
+## Design checks to apply
 
-In interview mode, ask one question at a time and let the candidate finish.
-Follow their answer into a concrete interface, failure case, or verification
-step. Use the review criteria after they answer or when they ask for feedback.
+Apply the relevant checks while designing, implementing, and validating. Make
+routine choices from the task contract, repository, and run evidence. Record
+assumptions that change behavior and distinguish verified checks from checks
+still pending. Ask the user only when a missing requirement materially changes
+the design and cannot be resolved from the available evidence.
 
-- **Decision and stakes.** What is the first consequential decision an agent makes, and
-  what real workflow justifies it?
-  *After the answer.* Give two plausible actions with different outcomes.
-- **Information fairness.** The reference succeeds by anticipating an unannounced lane
-  closure. How would you prove the case is solvable with the agent's observations?
-  *After the answer.* Walk through the observation timeline and a feasible reference
-  policy under the same constraints.
-- **Contract boundaries.** Two implementations satisfy the goal differently. Which
-  constraints must both obey, and what is the smallest example that separates a hard
-  requirement from a suggested strategy?
-  *After the answer.* Identify observable evidence for success and forbidden behavior.
-- **Variant design.** How would you make an easier and a harder variant while preserving
-  the capability being assessed?
-  *After the answer.* Name what changes, what stays fixed, and how you would detect a
-  shift to a different capability.
-- **Shortcut diagnosis.** An agent can meet the output format without taking the
-  intended action. What changes, if any, belong in the instructions, environment, or
-  grader?
-  *After the answer.* Use a concrete shortcut trace and a valid alternative.
-- **Build handoff.** You have 45 minutes. Which files and interfaces do you implement
-  first, and what do you run to show the task works?
-  *After the answer.* Trace one complete episode with its action, artifact, expected
-  outcome, and negative control.
+- Identify the first consequential decision, the real workflow that motivates it,
+  and two feasible actions with different outcomes.
+- Verify that the reference can succeed with the same observations, action timing,
+  and resource limits as the agent. Walk through the observation timeline around
+  hidden events.
+- Separate hard requirements from suggested strategies. Map each requirement to an
+  observable check and exercise at least one different valid strategy.
+- Vary difficulty through a meaningful change to the target decision. Hold unrelated
+  mechanics fixed and check whether the variant starts testing another ability.
+- For a format-only shortcut, save a trace, locate the missing contract or check,
+  and keep a valid alternative passing after the fix.
+- Plan the smallest executable slice around one complete episode. Name its files,
+  interface, expected artifact and outcome, and negative control.
 
 ## Reference patterns
 

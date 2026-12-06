@@ -88,31 +88,26 @@ qualification run:
   the enforced limit, process exit/status, and teardown. Treat a declared
   control as unverified when the runner cannot expose or exercise it.
 
-## Founder-style design interview
+## Design checks to apply
 
-In interview mode, ask one question at a time and let the candidate finish.
-Follow their answer into a concrete interface, failure case, or verification
-step. Use the review criteria after they answer or when they ask for feedback.
+Apply the relevant checks while designing, implementing, and validating. Make
+routine choices from the task contract, repository, and run evidence. Record
+assumptions that change behavior and distinguish verified checks from checks
+still pending. Ask the user only when a missing requirement materially changes
+the design and cannot be resolved from the available evidence.
 
-- **Trust boundary.** Which role may see the private fixtures, write the score, reach
-  inference, and publish artifacts? What enforces each permission?
-  *After the answer.* Describe process identities, mounts, and the score handoff.
-- **Runtime proof.** The launch config says the verifier is offline. How would you
-  qualify that on the actual provider?
-  *After the answer.* Propose role-specific probes using controlled test destinations
-  and evidence for both allowed and denied paths.
-- **Indirect channels.** The policy has no network, but writes logs that a networked
-  collector uploads. Which data may cross that boundary, and how would you validate it?
-  *After the answer.* Explain artifact scope, schema, ownership, and bounded collection.
-- **Reuse tradeoff.** A warm sandbox improves throughput. Which state can be reused, and
-  what would show that one attempt cannot influence the next?
-  *After the answer.* Describe reset, surviving state, and a controlled isolation test.
-- **Budget enforcement.** A worker exceeds disk or output limits just before grading.
-  Who stops it and how does the result get classified?
-  *After the answer.* Point to enforcement, cleanup, and what evidence remains.
-- **Provider disagreement.** A boundary check passes locally and fails on the fleet.
-  What qualifies the fleet and what is your release decision while evidence is missing?
-  *After the answer.* Separate the exact runtime claim from local evidence.
+- Document which runtime role can see fixtures, write scores, reach inference, and
+  collect artifacts. Map each permission to an enforcement mechanism.
+- Qualify the deployed verifier's network boundary with controlled allowed and
+  denied probes under the actual process identity. Record observed results.
+- Treat collector uploads as a separate boundary. Define and enforce the allowed
+  artifact schema, ownership, and collection limits.
+- Before reusing warm sandboxes, identify reusable assets and mutable attempt data.
+  Exercise a controlled reset to show one attempt cannot influence the next.
+- Enforce disk, output, and resource limits at the runtime boundary. Test the
+  resulting failure status, artifact handling, and cleanup.
+- If local and fleet probes disagree, block the fleet qualification claim until the
+  mismatch is resolved on the exact deployment.
 
 ## Reference patterns
 

@@ -87,9 +87,9 @@ on the final PR revision. Reuse evidence only when the evaluated inputs,
 including task, verifier, environment, dependencies, and evaluation config,
 are demonstrably identical and the current revision records that provenance. For local-only runs, keep the same evidence on disk.
 
-Read [the Dispatch implementation and interview prompts](references/dispatch-pipeline.md)
-for the enqueue and result contract, stale-run race, failure triage, and
-questions to ask during a live coding exercise.
+Read [the Dispatch implementation reference](references/dispatch-pipeline.md)
+for variant quotas, the enqueue and result contract, stale-run races, and
+failure triage.
 
 ## Qualify the exact revision
 
@@ -118,40 +118,32 @@ Key stage work by candidate ID, version, and stage. At enqueue, pin the exact re
 2. For supervised fine-tuning on demonstrations, use LLaMA-Factory or an existing PyTorch trainer on GPUs. Pin the base checkpoint, dataset version, training config, and output checkpoint. For online reinforcement learning when requested, reuse the frozen task and reward contracts, run policy-generated rollouts against training tasks, and record the trainer and reward versions separately from the SFT export.
 3. Compare base and tuned models on matched held-out Harbor tasks using the same harness, tools, verifier, and budgets. Report cohort size, task success by capability, variability across attempts, and infrastructure failure rate. Iterate on dev results and reserve the final test split for final measurement. Feed recurring, trace-confirmed model gaps into the next training batch.
 
-## Founder-style design interview
+## Design checks to apply
 
-In interview mode, ask one question at a time and let the candidate finish.
-Follow their answer into a concrete interface, failure case, or verification
-step. Use the review criteria after they answer or when they ask for feedback.
+Apply the relevant checks while designing, implementing, and validating. Make
+routine choices from the task contract, repository, and run evidence. Record
+assumptions that change behavior and distinguish verified checks from checks
+still pending. Ask the user only when a missing requirement materially changes
+the design and cannot be resolved from the available evidence.
 
-- **Authoring interface.** Why use a model for this stage? What examples and required
-  fields go into its prompt, and what executable contract comes out?
-  *After the answer.* Specify candidate manifest, revision, written artifacts, and
-  invalid-output behavior.
-- **Batch review.** Why use one small draft PR for related variants? One task fails
-  while its peers pass. What stays in the batch, and what must pass before merge?
-  *After the answer.* Keep task-level results, check coverage, and qualify the final
-  revision.
-- **Variant quotas.** Twenty tasks pass, but the hard coordination cell is short. What
-  happens, and what counts as a distinct variant?
-  *After the answer.* Explain quota accounting, meaningful changes, and calibration
-  evidence.
-- **Stale results.** An old commit returns a pass after a fix is pushed. What did you
-  record at enqueue and which write can satisfy the current PR?
-  *After the answer.* Explain revision binding, run and retry identity, and the merge
-  gate.
-- **Failure classification.** A no-op scores above zero and a second task's worker dies.
-  What does each report, and when do you pause the batch?
-  *After the answer.* Distinguish invalid controls, infrastructure status, retries, and
-  evidence for a shared defect.
-- **Training integrity.** How do you prove that a passing teacher trace belongs to the
-  right task and never leaks a related variant into final test?
-  *After the answer.* Trace lineage by family and version, verifier ownership, and
-  export split rules.
-- **Capacity and rollout.** The authoring queue drains while all local eval slots are
-  busy. What can still run, and what would convince you to add infrastructure?
-  *After the answer.* Name independent stage limits, the next queue transition, and a
-  measured scaling signal.
+- Justify model-assisted authoring and define its input examples, manifest,
+  revision, written artifacts, and behavior on malformed output.
+- Group related variants in a small draft PR, track eval and retry status per task,
+  and requalify the final revision after replacing or removing a failed task.
+- Enforce the capability-by-difficulty quota matrix across generation, calibration,
+  and acceptance. Generate replacements for shortfalls and count seed-only replicas
+  separately.
+- Pin revision and run identity at enqueue and record retry attempt IDs. Exercise
+  late completion from a superseded revision and verify the current merge gate stays
+  pending.
+- Keep invalid controls, valid model failures, and runner failures distinct. Retain
+  diagnostic artifacts, retry transient failures, and pause generation when repeated
+  failures implicate a shared component.
+- Trace accepted teacher data to the exact task revision and verifier. Keep related
+  variants together across splits and audit for leakage before export.
+- Bound authoring and eval stages independently. Confirm that authoring progresses
+  when eval slots are full and measure queue age, throughput, and cost before
+  scaling.
 
 ## Deliverables and completion
 
