@@ -43,6 +43,29 @@ For detailed mechanics, use `benchmark-design` for suite coverage, `task-design`
 2. Use Docker and BuildKit to restore the exact workspace, install locked dependencies, and build or reuse the image. Record the OCI digest. For distributed workers, publish the image to an OCI registry such as GHCR. The agent image and mounts must exclude the reference answer, private fixtures, and private verifier.
 3. Package the public instructions, task configuration, environment, verifier, and optional oracle through a Harbor adapter. A different runner can use the same inputs and reward contract. Validate the manifest, build and reset behavior, and artifact separation. For production ingestion, open one candidate PR containing the bundle ID, provenance, preflight report, and revision ID. Seeded tasks can use candidate PRs for review without needing source PRs.
 
+## Implement the local Warehouse Dispatch pipeline
+
+Use the existing Warehouse Frontier Bench tasks as examples for the authoring
+prompt. Give the author the intended capability, generation inputs, allowed
+simulator mechanics, output schema, one Harbor task layout, and budgets.
+Return one candidate bundle and manifest in its own work directory. For a
+twenty-task batch, count distinct accepted candidates and report rejects and
+unfinished work separately. Start by demonstrating one candidate end to end,
+then exercise two concurrently before raising the batch size.
+
+For a hosted review with a local front end, run the cheap format, launch,
+oracle, and no-op checks before opening a draft PR. Require the expected oracle
+reward and zero for the no-op in Dispatch. Surface a structured report and
+preserve traces even when a candidate fails. The draft PR gives reviewers a
+single place to see the candidate diff, progress, and results while slower
+model pilots and independent review run. Revise or close the draft with
+evidence when the candidate is flawed. Retry transient runner failures before
+judging the candidate. For local-only runs, keep the same evidence on disk.
+
+Read [the Dispatch implementation and interview prompts](references/dispatch-pipeline.md)
+for the enqueue and result contract, stale-run race, failure triage, and
+questions to ask during a live coding exercise.
+
 ## Qualify the exact revision
 
 1. **Deterministic gates.** Use Harbor and the domain test runner locally, or run the same checks through GitHub Actions for hosted review. Require successful preflight, a passing oracle or reference, a failing no-op, and failing plausible wrong controls. Check that alternative valid solutions can pass. Attach evidence to the candidate version and exact local or PR revision.
@@ -62,7 +85,7 @@ Expand the matrix as task version × model configuration × attempt. Pin the mod
 
 Use SQLite and local files initially. For sustained throughput, use Temporal task queues, Postgres for manifests and statuses, S3-compatible storage for traces and reports, and Linux Docker workers on VMs, Kubernetes, or Modal as needed. Keep large artifacts out of queue payloads. Separate author, build, review, and eval concurrency limits, accounting for CPU, memory, disk, and provider request and token quotas.
 
-Key stage work by candidate ID, version, and stage. Give logical rollouts and retry attempts separate IDs. Retry transient infrastructure failures with bounded backoff, and record them separately from scored failures. Publish a completed result only after the referenced artifacts are durable. Use queue depth, queue age, acceptance yield, and cost per accepted task to decide when to scale.
+Key stage work by candidate ID, version, and stage. At enqueue, pin the exact revision and assign the logical run ID. Give retries separate attempt IDs. Workers load the pinned revision and publish results under that identity. For a draft PR, require successful evidence on the current commit, even when a superseded run reports after cancellation. Retry transient infrastructure failures with bounded backoff, and record them separately from scored failures. Publish a completed result only after the referenced artifacts are durable. Use queue depth, queue age, acceptance yield, and cost per accepted task to decide when to scale.
 
 ## Export, train, and measure
 
